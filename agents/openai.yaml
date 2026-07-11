@@ -1,0 +1,7 @@
+interface:
+  display_name: "Korean–Chinese Content Polisher"
+  short_description: "Publication-ready Korean↔Chinese translation and QA"
+  default_prompt: "Use $ko-zh-content-polisher to translate and polish this Korean or Chinese article while preserving facts, quotes, modality, and causality, then report the quality-gate result."
+
+policy:
+  allow_implicit_invocation: true
