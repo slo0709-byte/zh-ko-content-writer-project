@@ -1,0 +1,17 @@
+import {createHash} from 'node:crypto';
+import {DomainError, ErrorCode} from './errors.js';
+export type JsonPrimitive = string|number|boolean|null;
+export type JsonValue = JsonPrimitive|JsonValue[]|{[key:string]:JsonValue};
+function esc(s:string){return JSON.stringify(s)}
+export function jcs(value:unknown):string { if(value===null)return'null'; if(typeof value==='string')return esc(value); if(typeof value==='boolean')return value?'true':'false'; if(typeof value==='number'){if(!Number.isFinite(value))throw new DomainError({code:ErrorCode.E_CANONICAL_UNSUPPORTED,message:'non-finite number'}); return JSON.stringify(value)} if(Array.isArray(value))return`[${value.map(item=>{if(item===undefined)throw new DomainError({code:ErrorCode.E_CANONICAL_UNSUPPORTED,message:'undefined array item'});return jcs(item)}).join(',')}]`; if(typeof value!=='object'||value===undefined)throw new DomainError({code:ErrorCode.E_CANONICAL_UNSUPPORTED,message:`unsupported ${typeof value}`}); const record=value as Record<string,unknown>; return `{${Object.keys(record).filter(k=>record[k]!==undefined).sort().map(k=>`${esc(k)}:${jcs(record[k])}`).join(',')}}`; }
+export const canonicalize=jcs;
+export function utf8(value:string):Uint8Array{return new TextEncoder().encode(value)}
+export function sha256(value:string|Uint8Array):string{return createHash('sha256').update(value).digest('hex')}
+export function hashJson(value:unknown):string{return sha256(utf8(jcs(value)))}
+export const hashUtf8=sha256;
+export const PUBLIC_PAYLOAD_WHITELISTS={Article:['schema_version','article_id','source_language','blocks','metadata'],DraftResult:['schema_version','job_id','target_language','target_text','block_results','term_decisions','model_trace','issues','config_ref'],GateInput:['schema_version','job_id','direction','source_article','candidate_draft','locked_config','canonicalization_version'],AutoGateResult:['schema_version','kind','status','publishability','job_id','direction','source_sha256','draft_sha256','config_sha256','target_language','hard_fail_codes','warnings','evidence','trace','native_owner_role'],NativeReviewDecision:['schema_version','review_id','job_id','target_language','editor_role','editor_identity','modifications','decision','timestamp','signature_algorithm','key_id'],FinalGateResult:['schema_version','final_kind','status','publishability','job_id','direction','target_language','trace','decision_trace']} as const;
+const derived=/(?:^|_)(?:sha256|signature|hash)$/i;
+function clean(v:unknown):unknown{if(Array.isArray(v))return v.map(clean);if(!v||typeof v!=='object')return v;const o:Record<string,unknown>={};for(const[k,x]of Object.entries(v as Record<string,unknown>))if(!derived.test(k))o[k]=clean(x);return o}
+export function payloadWhitelist<T extends Record<string,unknown>>(obj:T,keys:readonly (keyof T)[]):Record<string,unknown>{const out:Record<string,unknown>={};for(const key of keys)if(key in obj)out[String(key)]=clean(obj[key]);return out}
+export function canonicalPayload(name:keyof typeof PUBLIC_PAYLOAD_WHITELISTS,value:Record<string,unknown>):string{return jcs(payloadWhitelist(value,PUBLIC_PAYLOAD_WHITELISTS[name] as readonly (keyof Record<string,unknown>)[]))}
+export function rejectDuplicateIds(items:readonly {id?:string}[],label='items'):void{const seen=new Set<string>();for(const item of items){if(item.id!==undefined&&seen.has(item.id))throw new DomainError({code:ErrorCode.E_SCHEMA_INVALID,message:`duplicate ${label} id: ${item.id}`});if(item.id!==undefined)seen.add(item.id)}}

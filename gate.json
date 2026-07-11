@@ -1,0 +1,55 @@
+{
+  "mode": "role",
+  "status": "blocked",
+  "blocked": true,
+  "pitches_ready": false,
+  "intro_tournament_ready": false,
+  "draft_tournament_ready": false,
+  "adversarial_passed": false,
+  "loop_ready": false,
+  "loop_iterations": 0,
+  "failed_variants": [],
+  "reaction_grounding_ready": false,
+  "reaction_platform": "generic",
+  "structure_fingerprint_ready": true,
+  "structure_similarity": 0.0,
+  "loop_target": "angle",
+  "schema_version": "stage-06",
+  "promoted_candidate_id": null,
+  "release_decision": "blocked",
+  "upstream_evidence": {
+    "required": true,
+    "traceable_ids_only": false,
+    "ready": false,
+    "degraded": false,
+    "reason_codes": [
+      "OFFICIAL_SOURCE_MISSING",
+      "MEDIA_SOURCE_MISSING",
+      "REACTION_SOURCE_TOO_NARROW"
+    ],
+    "editor_note": "不能进入评论区脚本：先补真实反应样本、观点簇和角色追溯，或降级为待验证互动方向。"
+  },
+  "draft": {
+    "contract_ready": false,
+    "section_order_ready": true,
+    "evidence_backrefs_ready": false,
+    "continuity_ready": false,
+    "continuity_kind": "non_continuity",
+    "continuity_signal": "不适用"
+  },
+  "reaction": {
+    "required": true,
+    "ready": false,
+    "platform": "generic",
+    "status": "skipped"
+  },
+  "reason_codes": [
+    "REACTION_LAYER_IN_DRAFT",
+    "EVIDENCE_BACKREF_SECTION_MISSING",
+    "CONTINUITY_SECTION_MISSING",
+    "OFFICIAL_SOURCE_MISSING",
+    "MEDIA_SOURCE_MISSING",
+    "REACTION_SOURCE_TOO_NARROW"
+  ],
+  "next_action": "修复阻断项后再交付。"
+}

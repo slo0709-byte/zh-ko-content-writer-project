@@ -1,0 +1,53 @@
+version: "1.0.0"
+direction: ko-to-zh
+config_hash: "sha256:ko-to-zh-default-v1"
+
+policy:
+  downgrade: false
+  hard_policy: true
+  uncertainty_code: E_STYLE_UNCERTAIN
+  uncertainty_mapping: needs_native_review
+  allowed_gate_states:
+    - fail
+    - needs_native_review
+
+finalization:
+  auto_fail_without_review: audited_not_publishable
+  needs_native_review_requires: ed25519_bound_review
+  reject_with_modification: not_publishable
+  approve_forbidden_reasons:
+    - sentence_structure
+    - fact_correction
+  candidate_restructure_requires_semantic_evidence: true
+
+model:
+  provider: deterministic-mock
+  model_id: mock-bilingual-v1
+  seed: 0
+  temperature: 0.0
+  top_p: 1.0
+  deterministic: true
+
+windows:
+  short_window:
+    max_tokens: 96
+    max_characters: 240
+    min_evidence_items: 2
+    max_context_sentences: 3
+
+quote_rules:
+  preserve_source_quote_boundaries: true
+  normalize_nested_quotes: false
+  zh_open: "“"
+  zh_close: "”"
+  ko_open: "“"
+  ko_close: "”"
+
+conventions:
+  preserve_markdown: true
+  preserve_headings: true
+  preserve_links: true
+  preserve_code_fences: true
+  preserve_list_markers: true
+  allow_candidate_restructure: true
+  require_semantic_evidence: true

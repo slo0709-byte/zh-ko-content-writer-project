@@ -1,0 +1,48 @@
+version: "1.0.0"
+direction: ko-to-zh
+config_hash: "sha256:ko-to-zh-terms-v1"
+source_language: ko
+target_language: zh
+
+policy:
+  hard: true
+  downgrade_allowed: false
+  uncertain_code: E_STYLE_UNCERTAIN
+  term_conflict: needs_native_review
+
+terms:
+  "감사합니다": "谢谢"
+  "안녕하세요": "您好"
+  "안녕히 가세요": "再见"
+  "안녕히 계세요": "再见"
+  "죄송합니다": "对不起"
+  "괜찮습니다": "没关系"
+  "여러분": "各位"
+  "선생님": "老师"
+  "학생": "学生"
+  "회의": "会议"
+  "보고서": "报告"
+  "자료": "资料"
+  "문제": "问题"
+  "해결": "解决"
+  "확인": "确认"
+  "검토": "审核"
+  "시작": "开始"
+  "종료": "结束"
+  "가능": "可能"
+  "필요": "需要"
+  "주의": "注意"
+  "공지": "公告"
+  "문의": "咨询"
+  "마감": "截止日期"
+  "오늘": "今天"
+  "내일": "明天"
+  "어제": "昨天"
+
+conventions:
+  preserve_named_entities: true
+  preserve_numbers: true
+  preserve_markdown_placeholders: true
+  exact_match_before_fuzzy_match: true
+  fuzzy_match_min_confidence: 0.92
+  unresolved_term_action: E_STYLE_UNCERTAIN

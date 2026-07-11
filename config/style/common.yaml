@@ -1,0 +1,35 @@
+version: "1.0.0"
+direction: ko-to-zh
+config_hash: "sha256:ko-to-zh-common-style-v1"
+
+policy:
+  hard: true
+  downgrade_allowed: false
+  uncertain_code: E_STYLE_UNCERTAIN
+
+signals:
+  template:
+    preserve_slots: true
+    preserve_markdown_structure: true
+    preserve_inline_emphasis: true
+  connectors:
+    preserve_logical_relation: true
+    preferred:
+      contrast: ["但是", "不过", "然而"]
+      cause: ["因为", "由于"]
+      result: ["因此", "所以"]
+      addition: ["并且", "此外"]
+
+thresholds:
+  short_window_chars: 240
+  short_window_tokens: 96
+  connector_min_confidence: 0.85
+  template_min_confidence: 0.90
+  style_uncertainty_threshold: 0.70
+
+quotes_and_conventions:
+  preserve_attribution: true
+  preserve_sentence_boundary_quotes: true
+  do_not_silently_change_punctuation: true
+  do_not_translate_placeholders: true
+  preserve_numbers_and_units: true

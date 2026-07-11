@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {migrateMarkdown} from '../../src/migration/markdown.js';
+describe('markdown migration',()=>{it('preserves deterministic blocks and has no final decision',()=>{const r=migrateMarkdown({'brief.md':'标题\n正文','draft.md':'초안'}).report;expect(r.source_files).toEqual(['brief.md','draft.md']);expect(r.article_block_ids).toEqual(['brief.md:1','brief.md:2','draft.md:1']);expect(r.final_decision).toBeNull();expect(r.final_result_sha256).toBeNull();});it('reports unknown and empty files',()=>{const r=migrateMarkdown({'brief.md':'x','evil.md':'x','draft.md':''}).report;expect(r.unknown_fields).toEqual(['evil.md']);expect(r.error_codes.length).toBe(2);});});

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.gjc/
+.env
+.env.*
+*.log
+src/pipeline/gate.ts:raw:1-10ç

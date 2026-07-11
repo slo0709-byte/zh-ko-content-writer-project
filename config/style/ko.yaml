@@ -1,0 +1,38 @@
+version: "1.0.0"
+direction: ko-to-zh
+config_hash: "sha256:ko-to-zh-ko-style-v1"
+language: ko
+
+policy:
+  hard: true
+  downgrade_allowed: false
+  uncertain_code: E_STYLE_UNCERTAIN
+
+signals:
+  template:
+    sentence_final: [".", "!", "?", "다.", "요.", "죠.", "까?"]
+    honorific_endings: ["습니다", "ㅂ니다", "세요", "십시오", "어요", "아요"]
+    connective_endings: ["고", "며", "지만", "는데", "어서", "아서"]
+    list_markers: ["첫째", "둘째", "셋째", "-", "•"]
+  connectors:
+    contrast: ["그러나", "하지만", "그렇지만", "반면에"]
+    cause: ["왜냐하면", "때문에", "므로", "어서", "아서"]
+    result: ["따라서", "그러므로", "그래서"]
+    condition: ["만약", "-면", "-다면", "경우"]
+    sequence: ["먼저", "다음으로", "마지막으로"]
+
+thresholds:
+  short_window_chars: 240
+  short_window_tokens: 96
+  style_uncertainty_threshold: 0.70
+  connector_min_confidence: 0.85
+  template_min_confidence: 0.90
+
+quotes_and_conventions:
+  quote_open: "“"
+  quote_close: "”"
+  nested_quote_open: "‘"
+  nested_quote_close: "’"
+  preserve_honorific_level: true
+  preserve_sentence_final_style_signal: true
+  preserve_korean_spacing_as_evidence: true

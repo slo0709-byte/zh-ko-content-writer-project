@@ -1,0 +1,15 @@
+version: "1.0"
+direction: zh->ko
+terms:
+  - source: 중국
+    target: 중국
+    status: preferred
+  - source: 한국
+    target: 한국
+    status: preferred
+  - source: 대통령
+    target: 대통령
+    status: preferred
+  - source: 정부
+    target: 정부
+    status: preferred
